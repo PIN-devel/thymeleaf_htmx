@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<button th:fragment="like-button"
+        th:id="|like-btn-${postId}|"
+        class="like-btn"
+        th:classappend="${isLiked} ? 'liked' : ''"
+        th:hx-post="@{/posts/{id}/like(id=${postId})}"
+        th:hx-target="|#like-btn-${postId}|"
+        hx-swap="outerHTML">
+
+    <span th:text="${isLiked} ? '❤️ 좋아요 취소' : '🤍 좋아요'"></span>
+
+</button>
+</body>
+</html>

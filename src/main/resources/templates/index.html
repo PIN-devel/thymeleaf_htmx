@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kotlin SpringBoot Thymeleaf+htmx</title>
+    <script src="/js/htmx.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .post-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .like-btn {
+            cursor: pointer;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .liked {
+            color: red;
+            border-color: red;
+            background-color: #ffe6e6;
+        }
+    </style>
+</head>
+<body>
+<h2>Posts</h2>
+
+<div id="post-container">
+    <th:block th:replace="~{fragments/post-list :: post-list}"></th:block>
+</div>
+</body>
+</html>
